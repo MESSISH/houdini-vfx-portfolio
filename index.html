@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&family=Space+Grotesk:wght@300..700&display=swap"
+    rel="stylesheet">
+
+  <!-- SEO -->
+  <title>34 Studios | High-End VFX & Simulation</title>
+  <meta name="description"
+    content="Premium VFX studio specializing in high-end simulations, fluid dynamics, and creature FX. Cinematic visual effects for film and advertising." />
+  <meta name="keywords"
+    content="VFX, Houdini, Visual Effects, Simulation, Fluid Dynamics, 3D, CGI, Animation, 34 Studios" />
+  <meta name="author" content="Israel Ona" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://34studios.vercel.app/" />
+  <meta property="og:title" content="34 Studios | High-End VFX Portfolio" />
+  <meta property="og:description"
+    content="Cinematic visual effects portfolio. Specializing in Houdini simulations and photorealistic rendering." />
+  <meta property="og:image" content="https://34studios.vercel.app/bg-home.png" />
+
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary_large_image" />
+  <meta property="twitter:url" content="https://34studios.vercel.app/" />
+  <meta property="twitter:title" content="34 Studios | High-End VFX Portfolio" />
+  <meta property="twitter:description"
+    content="Cinematic visual effects portfolio. Specializing in Houdini simulations and photorealistic rendering." />
+  <meta property="twitter:image" content="https://34studios.vercel.app/bg-home.png" />
+</head>
+
+<body>
+  <div id="root"></div>
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const p = params.get('p');
+      if (!p) return;
+      const base = '%BASE_URL%';
+      const decoded = decodeURIComponent(p);
+      const cleaned = decoded.startsWith('/') ? decoded.slice(1) : decoded;
+      window.history.replaceState(null, '', base + cleaned);
+    })();
+  </script>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+
+</html>

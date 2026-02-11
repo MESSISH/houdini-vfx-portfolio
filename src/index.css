@@ -1,0 +1,106 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overscroll-behavior: none;
+    /* Prevent scroll bounce/rubber-banding */
+  }
+
+  body {
+    @apply bg-weta-black text-white antialiased overflow-x-hidden;
+    user-select: none;
+    overscroll-behavior: none;
+  }
+
+  /*
+   * Hide the native cursor only when our custom cursor is enabled.
+   * The CustomCursor component toggles the `cursor-hidden` class.
+   */
+  .cursor-hidden,
+  .cursor-hidden * {
+    cursor: none !important;
+  }
+
+  /* Retain text cursor context if needed, but usually for this artistic site we want the custom one */
+  /* If input fields need text cursor, we can exception them, but user asked for custom cursor everywhere */
+}
+
+@keyframes grain {
+
+  0%,
+  100% {
+    transform: translate(0, 0)
+  }
+
+  10% {
+    transform: translate(-5%, -10%)
+  }
+
+  20% {
+    transform: translate(-15%, 5%)
+  }
+
+  30% {
+    transform: translate(7%, -25%)
+  }
+
+  40% {
+    transform: translate(-5%, 25%)
+  }
+
+  50% {
+    transform: translate(-15%, 10%)
+  }
+
+  60% {
+    transform: translate(15%, 0)
+  }
+
+  70% {
+    transform: translate(0, 15%)
+  }
+
+  80% {
+    transform: translate(3%, 35%)
+  }
+
+  90% {
+    transform: translate(-10%, 10%)
+  }
+}
+
+@layer utilities {
+  .text-stroke {
+    -webkit-text-stroke: 1px currentColor;
+    color: transparent;
+  }
+
+  .animate-grain {
+    animation: grain 8s steps(10) infinite;
+    width: 200%;
+    height: 200%;
+    left: -50%;
+    top: -50%;
+  }
+
+  .bg-radial-gradient-vignette {
+    background: radial-gradient(circle, transparent 20%, rgba(0, 0, 0, 0.8) 100%);
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 4px;
+}
